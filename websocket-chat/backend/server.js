@@ -5,7 +5,7 @@ import { Server } from "socket.io";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 
-import Message from "./models/Message.js";
+import Message from "./models/message.js";
 
 dotenv.config();
 
