@@ -1,0 +1,16 @@
+
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+
+RUN npm cache clean --force
+
+RUN npm ci --no-audit --no-fund
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["npm", "start"]

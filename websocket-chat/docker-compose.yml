@@ -1,0 +1,67 @@
+
+services:
+
+  # MongoDB Database
+  mongodb:
+    image: mongo:8
+    container_name: chat-mongodb
+    restart: always
+
+    ports:
+      - "27018:27017"
+
+    volumes:
+      - mongo_data:/data/db
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  # Node.js Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: chat-backend
+    restart: always
+
+    ports:
+      - "5001:5000"
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongodb:27017/websocket_chat
+      FRONTEND_URL: http://localhost:3000
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_SOCKET_URL: http://localhost:5000
+
+    container_name: chat-frontend
+    restart: always
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - backend
+
+
+volumes:
+  mongo_data:

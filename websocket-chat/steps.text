@@ -1,0 +1,24 @@
+step1
+docker compose down
+
+docker compose build --no-cache backend
+
+docker compose up -d
+docker compose up -d --build
+
+=================================================================
+
+docker login
+
+===========================================
+docker push tarun2805/real_time_chat:tagname
+=====================================================
+docker tag websocket-chat-backend:latest tarun2805/real_time_chat:backend
+
+docker tag websocket-chat-frontend:latest tarun2805/real_time_chat:frontend
+===============================================================================
+
+docker push tarun2805/real_time_chat:backend
+docker push tarun2805/real_time_chat:frontend
+========================================================================
+
