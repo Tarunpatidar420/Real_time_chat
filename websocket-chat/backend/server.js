@@ -11,7 +11,7 @@ dotenv.config();
 
 const app = express();
 const server = createServer(app);
-const  PORT=5001||process.env.PORT
+const PORT = process.env.PORT || 5001;
 const io = new Server(server, {
     cors: {
         origin: process.env.FRONTEND_URL,
